@@ -334,6 +334,8 @@
     "follow_ui": "インターフェースと同じ",
     "theme_font": "テーマのフォント",
     "font_size": {
+      "increase": "文字を大きくする",
+      "decrease": "文字を小さくする",
       "title": "文字サイズ",
       "description": "文字だけを拡大します。余白とレイアウトは変わりません。",
       "value": "{{size}} px",

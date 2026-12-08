@@ -598,7 +598,7 @@ export function IssueUnreadDot({ unread }: { unread: IssueUnread }) {
 
 /** The title shimmers while an agent runs on the issue; queued agents show
  *  dimmed. Once the run ends, an unread result shows a dot and a brighter title. */
-const SidebarIssueRow = memo(function SidebarIssueRow({
+export const SidebarIssueRow = memo(function SidebarIssueRow({
   wsId,
   issue,
   href,
@@ -620,7 +620,7 @@ const SidebarIssueRow = memo(function SidebarIssueRow({
   statusColor: string | null;
   statusIcon: string | null;
   statusLabel: string;
-  onKeyDown: (event: React.KeyboardEvent) => void;
+  onKeyDown?: (event: React.KeyboardEvent) => void;
 }) {
   const agents = useIssueAgentState(wsId, issue.id);
   const unread = useIssueUnread(wsId, issue.id);

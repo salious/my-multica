@@ -334,6 +334,8 @@
     "follow_ui": "跟随界面",
     "theme_font": "主题字体",
     "font_size": {
+      "increase": "增大字体",
+      "decrease": "减小字体",
       "title": "字号",
       "description": "只调整文字大小，间距和布局不变。",
       "value": "{{size}} px",

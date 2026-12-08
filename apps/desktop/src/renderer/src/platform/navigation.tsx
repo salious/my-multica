@@ -210,6 +210,7 @@ export function DesktopNavigationProvider({
   const adapter: NavigationAdapter = useMemo(
     () => ({
       desktopLayout: true,
+      androidTablet: import.meta.env.MODE === "android-tablet",
       push: (path: string) => {
         if (path === "/login") {
           useAuthStore.getState().logout();

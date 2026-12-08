@@ -340,6 +340,8 @@
     "follow_ui": "Comme l’interface",
     "theme_font": "Police du thème",
     "font_size": {
+      "increase": "Agrandir le texte",
+      "decrease": "Réduire le texte",
       "title": "Taille du texte",
       "description": "Agrandit uniquement le texte. Les espacements et la mise en page restent identiques.",
       "value": "{{size}} px",

@@ -13,6 +13,11 @@ import {
   SidebarProvider,
   useSidebar,
 } from "@multica/ui/components/ui/sidebar";
+import { MoreHorizontal } from "@multica/ui/icons";
+import { IconButton } from "@multica/ui/components/common/icon-button";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent } from "@multica/ui/components/ui/dropdown-menu";
+import { FontSizeMenuItems } from "@multica/views/common/font-size-menu-items";
+import { useIsGuest } from "@multica/core/permissions";
 import { ModalRegistry } from "@multica/views/modals/registry";
 import {
   AppBottomBar,
@@ -77,6 +82,22 @@ function useNativeNavigationGestures() {
 }
 
 
+function TabletFontMenu() {
+  const { pathname } = useNavigation();
+  const guest = useIsGuest(useCurrentWorkspace()?.id);
+  const { t } = useT("common");
+  // Member issue pages include these controls in their existing actions menu.
+  if (!guest && /^\/[^/]+\/issues\/[^/]+\/?$/.test(pathname)) return null;
+  return (
+    <div className="relative z-10 ml-auto mr-2 shrink-0">
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<IconButton label={t(($) => $.more_actions)}><MoreHorizontal /></IconButton>} />
+        <DropdownMenuContent align="end"><FontSizeMenuItems /></DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
 // The main area's top bar doubles as a window drag region. The window
 // toolbar (traffic lights, history, panel toggle) floats over the rail and
 // the start of this bar, so the tabs start past whatever the rail leaves of
@@ -111,6 +132,7 @@ function MainTopBar({ railMounted }: { railMounted: boolean }) {
       >
         <TabBar />
       </div>
+      {import.meta.env.MODE === "android-tablet" && <TabletFontMenu />}
     </header>
   );
 }

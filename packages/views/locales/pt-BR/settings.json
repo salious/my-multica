@@ -340,6 +340,8 @@
     "follow_ui": "Igual à interface",
     "theme_font": "Fonte do tema",
     "font_size": {
+      "increase": "Aumentar fonte",
+      "decrease": "Diminuir fonte",
       "title": "Tamanho da fonte",
       "description": "Redimensiona apenas o texto. O espaçamento e o layout permanecem iguais.",
       "value": "{{size}} px",

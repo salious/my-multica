@@ -340,6 +340,8 @@
     "follow_ui": "Same as interface",
     "theme_font": "Theme font",
     "font_size": {
+      "increase": "Increase font size",
+      "decrease": "Decrease font size",
       "title": "Font size",
       "description": "Scales text only. Spacing and layout stay the same.",
       "value": "{{size}} px",

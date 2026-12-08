@@ -334,6 +334,8 @@
     "follow_ui": "인터페이스와 같게",
     "theme_font": "테마 글꼴",
     "font_size": {
+      "increase": "글자 크기 키우기",
+      "decrease": "글자 크기 줄이기",
       "title": "글꼴 크기",
       "description": "텍스트만 확대합니다. 간격과 레이아웃은 그대로입니다.",
       "value": "{{size}} px",
