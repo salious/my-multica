@@ -1,4 +1,7 @@
 export interface NavigationAdapter {
+  /** The current shell uses the tab bar and persistent desktop work sidebar. */
+  desktopLayout?: boolean;
+  androidTablet?: boolean;
   push(path: string): void;
   replace(path: string): void;
   back(): void;

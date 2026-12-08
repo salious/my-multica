@@ -34,7 +34,7 @@ import type { ZodType } from "zod";
 import { AgentRuntimeSchema, EMPTY_RUNTIME } from "../runtimes/schema";
 import type { IssueWakeup, IssueWakeupInput, IssueWakeupSummaryRow, PausedWakeup, SystemWakeup, WakeupRun, WorkspaceSystemWakeup } from "../types/issue-wakeup";
 import type { WorkspaceWakeupPage, WorkspaceWakeupFilters } from "../types/issue-wakeup";
-import { WorkspaceWakeupPageSchema, IssueWakeupSchema, IssueWakeupSummaryRowSchema, PausedWakeupSchema, SystemWakeupSchema, WakeupRunSchema, WorkspaceSystemWakeupSchema } from "./schemas";
+import { SuggestedIssueTitleSchema, WorkspaceWakeupPageSchema, IssueWakeupSchema, IssueWakeupSummaryRowSchema, PausedWakeupSchema, SystemWakeupSchema, WakeupRunSchema, WorkspaceSystemWakeupSchema } from "./schemas";
 import { archivedInboxQuery, type ArchivedInboxFilters } from "../inbox/filters";
 import type { ArchivedInboxPage, ArchivedInboxFacets } from "../types/inbox";
 import { parseQoderConnection, parseQoderCatalog, type QoderInput } from "../runtimes/qoder-schema";
@@ -1973,6 +1973,18 @@ export class ApiClient {
       throw new Error("GET /api/issues/:id returned a malformed issue");
     }
     return issue;
+  }
+
+  async suggestIssueTitle(workspaceId: string, description: string): Promise<string> {
+    const endpoint = "/api/issues/suggest-title";
+    const raw = await this.fetch<unknown>(endpoint, {
+      method: "POST",
+      headers: workspaceHeader({ workspaceId }),
+      body: JSON.stringify({ description }),
+    });
+    const result = parseWithFallback<{ title: string } | null>(raw, SuggestedIssueTitleSchema, null, { endpoint });
+    if (!result) throw new Error("Empty issue title");
+    return result.title;
   }
 
   async createIssue(

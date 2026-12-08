@@ -22,8 +22,9 @@ import type { DaemonStatus } from "../../../shared/daemon-types";
  * doesn't get a scanning→empty flash before the first status resolves.
  */
 export function useLocalRuntimesPending(): boolean {
-  const [pending, setPending] = useState(true);
+  const [pending, setPending] = useState(Boolean(window.daemonAPI));
   useEffect(() => {
+    if (!window.daemonAPI) return;
     const apply = (s: DaemonStatus) => {
       setPending(
         s.state === "starting" ||

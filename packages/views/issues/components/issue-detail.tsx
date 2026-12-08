@@ -45,6 +45,7 @@ import { IconButton } from "@multica/ui/components/common/icon-button";
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@multica/ui/components/ui/resizable";
 import { Sheet, SheetContent } from "@multica/ui/components/ui/sheet";
 import { useIsMobile } from "@multica/ui/hooks/use-mobile";
+import { IssueTitleSuggestion } from "./issue-title-suggestion";
 import { StorageLimitNotice } from "../../billing/storage-limit-notice";
 import { useDocCollab, type DocCollaborator } from "../../docs/components/use-doc-collab";
 import { ContentEditor, ReadonlyContent, type ContentEditorRef, TitleEditor, type TitleEditorRef, useFileDropZone, FileDropOverlay, useLazyEditor, useEditorUpload, PreviewSequenceProvider, collectPreviewSequence, ImageThumbnailsProvider } from "../../editor";
@@ -2736,6 +2737,26 @@ export function IssueDetail({ issueId, groupChat = false, topicId, onDelete, inb
   // Called before the `if (!issue)` early return so hook order stays stable.
   const actions = useIssueActions(issue);
   const handleUpdateField = actions.updateField;
+  function saveTitle(value: string) {
+    if (!issue) return;
+    const trimmed = value.trim();
+    if (trimmed && trimmed !== issue.title) {
+      handleUpdateField({
+        title: trimmed,
+        title_base: titleBaseRef.current,
+      }, {
+        onSuccess: (serverIssue) => {
+          setTitleConflictDraft(null);
+          titleBaseRef.current = serverIssue.title;
+        },
+        onError: (error) => {
+          if (errorCode(error) === "revision_conflict") {
+            setTitleConflictDraft(trimmed);
+          }
+        },
+      });
+    }
+  }
   // The Inbox page owns archive and restore for the notification it has open.
   const archivedInboxItemId = useArchivedInboxItemId(id, !inbox);
   const pageMenu = useIssuePageMenu();
@@ -3687,27 +3708,23 @@ export function IssueDetail({ issueId, groupChat = false, topicId, onDelete, inb
                 placeholder={t(($) => $.detail.title_placeholder)}
                 className={cn("w-full leading-snug", titleSizeClass)}
                 onReady={titleLazy.onReady}
-                onBlur={(value) => {
-                  const trimmed = value.trim();
-                  if (trimmed && trimmed !== issue.title) {
-                    handleUpdateField({
-                      title: trimmed,
-                      title_base: titleBaseRef.current,
-                    }, {
-                      onSuccess: (serverIssue) => {
-                        setTitleConflictDraft(null);
-                        titleBaseRef.current = serverIssue.title;
-                      },
-                      onError: (error) => {
-                        if (errorCode(error) === "revision_conflict") {
-                          setTitleConflictDraft(trimmed);
-                        }
-                      },
-                    });
-                  }
-                }}
+                onBlur={saveTitle}
               />
             </div>
+          )}
+          {!guest && titleLazy.ready && (
+            <IssueTitleSuggestion
+              key={issue.id}
+              wsId={wsId}
+              description={issue.description ?? ""}
+              readDescription={() => descEditorRef.current?.getMarkdown() ?? issue.description ?? ""}
+              readTitle={() => titleEditorRef.current?.getText() ?? issue.title}
+              confirm
+              onApply={(title) => {
+                titleBaseRef.current = issue.title;
+                saveTitle(title);
+              }}
+            />
           )}
           {!guest && !titleLazy.ready && (
             <div

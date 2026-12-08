@@ -1,3 +1,4 @@
+import { SuggestedIssueTitleSchema } from "@multica/core/api/schemas";
 /**
  * Mobile-owned fetch wrapper. Mirrors the surface area of
  * packages/core/api/client.ts that mobile actually uses, but lives in
@@ -625,6 +626,15 @@ class ApiClient {
     return parseWithFallback(raw, SquadListSchema, EMPTY_SQUAD_LIST, {
       endpoint: "listSquads",
     });
+  }
+
+  async suggestIssueTitle(description: string) {
+    const suggestion = await this.fetchValidatedWith<{ title: string } | null>(
+      "/api/issues/suggest-title", SuggestedIssueTitleSchema, null,
+      { method: "POST", body: JSON.stringify({ description }) },
+    );
+    if (!suggestion) throw new Error("Empty title suggestion");
+    return suggestion.title;
   }
 
   // --- Issues ---

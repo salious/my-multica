@@ -26,6 +26,7 @@ import { Stack, router } from "expo-router";
 import { SubmitIssueButton } from "@/components/issue/submit-issue-button";
 import { CreateFormAttributeRow } from "@/components/issue/create-form-attribute-row";
 import { MentionSuggestionBar } from "@/components/issue/mention-suggestion-bar";
+import { TitleSuggestion } from "@/components/issue/title-suggestion";
 import { DescriptionField } from "@/components/issue/description-field";
 import { MOBILE_PLACEHOLDER_COLOR } from "@/components/ui/input-tokens";
 import { useCreateIssue } from "@/data/mutations/issues";
@@ -129,6 +130,7 @@ export default function NewIssueModal() {
             returnKeyType="next"
             editable={!isSubmitting}
           />
+          <TitleSuggestion title={title} description={description.serialize()} onApply={setTitle} disabled={isSubmitting} />
           <DescriptionField
             description={description}
             disabled={isSubmitting}

@@ -18,7 +18,7 @@ export function DesktopLoginPage() {
           // Auth store update triggers AppContent re-render → shows DesktopShell.
           // Initial workspace navigation happens in routes.tsx via IndexRedirect.
         }}
-        onGoogleLogin={handleGoogleLogin}
+        onGoogleLogin={window.desktopAPI ? handleGoogleLogin : undefined}
       />
     </div>
   );

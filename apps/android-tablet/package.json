@@ -1,0 +1,23 @@
+{
+  "name": "@multica/android-tablet",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:renderer": "vite build --mode android-tablet",
+    "typecheck": "tsc --noEmit -p tsconfig.json --composite false"
+  },
+  "dependencies": {
+    "@multica/core": "workspace:*",
+    "@multica/desktop": "workspace:*",
+    "@multica/ui": "workspace:*",
+    "@multica/views": "workspace:*",
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "catalog:",
+    "@types/react": "catalog:",
+    "@vitejs/plugin-react": "^5.1.1",
+    "typescript": "catalog:",
+    "vite": "^8.0.1"
+  }
+}

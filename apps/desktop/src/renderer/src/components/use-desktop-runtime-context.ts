@@ -28,6 +28,7 @@ export function useDesktopRuntimeContext(): DesktopRuntimeContext {
   const [hostName, setHostName] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!window.daemonAPI) return;
     const apply = (next: DaemonStatus) => {
       setStatus(next);
       if (next.daemonId) {

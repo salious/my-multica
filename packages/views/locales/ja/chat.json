@@ -8,9 +8,9 @@
     "agent_link_no_access": "このエージェントとチャットする権限がありません。"
   },
   "fab": {
-    "running": "Multica が作業中です...",
+    "running": "智能体之家 が作業中です...",
     "unread_other": "未読のチャット {{count}}件",
-    "default": "Multica に質問"
+    "default": "智能体之家 に質問"
   },
   "bar": {
     "history": "チャット履歴",

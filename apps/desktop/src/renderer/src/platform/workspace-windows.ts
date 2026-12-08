@@ -8,7 +8,7 @@ import type { WorkspacePathOptions } from "../../../shared/workspace-window";
  */
 
 function isMainWindow(): boolean {
-  return (window.desktopAPI.windowContext?.kind ?? "main") === "main";
+  return (window.desktopAPI?.windowContext?.kind ?? "main") === "main";
 }
 
 /**
@@ -22,21 +22,21 @@ export function handOffToWorkspaceWindow(
   options?: WorkspacePathOptions,
 ): boolean {
   if (!isMainWindow()) return false;
-  const focus = window.desktopAPI.focusWorkspaceWindow;
+  const focus = window.desktopAPI?.focusWorkspaceWindow;
   return (options ? focus?.(slug, path, options) : focus?.(slug, path)) ?? false;
 }
 
 export function openWorkspaceInNewWindow(slug: string): void {
-  void window.desktopAPI.openWorkspaceWindow?.(slug);
+  void window.desktopAPI?.openWorkspaceWindow?.(slug);
 }
 
 export function otherWindowWorkspaces(): Set<string> {
-  return new Set(window.desktopAPI.getOtherWindowWorkspaces?.() ?? []);
+  return new Set(window.desktopAPI?.getOtherWindowWorkspaces?.() ?? []);
 }
 
 /** The workspace main asked this window to open, if it was opened for one. */
 export function launchWorkspaceSlug(): string | null {
-  const context = window.desktopAPI.windowContext;
+  const context = window.desktopAPI?.windowContext;
   return context?.kind === "main" ? (context.workspaceSlug ?? null) : null;
 }
 

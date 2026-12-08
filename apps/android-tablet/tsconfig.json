@@ -1,0 +1,6 @@
+{
+  "extends": "../desktop/tsconfig.web.json",
+  "include": [
+    "renderer", "../desktop/src/renderer/src/env.d.ts", "../desktop/src/preload/*.d.ts"
+  ]
+}

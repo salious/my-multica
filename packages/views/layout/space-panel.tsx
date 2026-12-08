@@ -12,6 +12,8 @@ import { useSidebar } from "@multica/ui/components/ui/sidebar";
 import { useAppShell } from "./app-shell-context";
 import { PanelResizeHandle } from "./panel-resize-handle";
 import { AutopilotsPanel } from "./panels/autopilots-panel";
+import { useNavigation } from "../navigation";
+import { TabletWorkPanel } from "./panels/tablet-work-panel";
 import { GuestWorkPanel } from "./panels/guest-work-panel";
 import { ChatPeek } from "./panels/list-space-peeks";
 import { LIST_COLUMN_WIDTH_CLASS, NAV_COLUMN_MOTION_CLASS, NAV_PEEK_CLASS } from "./rail-styles";
@@ -20,7 +22,10 @@ import { KeptRowsRelease, WorkPanel } from "./panels/work-panel";
 
 /** A guest (MUL-9420) sees its own Work panel: only what is shared with it. */
 function WorkSpacePanel() {
-  const guest = useIsGuest(useCurrentWorkspace()?.id);
+  const wsId = useCurrentWorkspace()?.id;
+  const guest = useIsGuest(wsId);
+  const { androidTablet } = useNavigation();
+  if (androidTablet) return wsId ? <TabletWorkPanel key={wsId} wsId={wsId} guest={guest} /> : null;
   return guest ? <GuestWorkPanel /> : <WorkPanel />;
 }
 

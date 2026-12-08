@@ -9,12 +9,12 @@ import {
   ISSUE_RELATION_FILTERS,
   NEGATABLE_FILTER_DIMENSIONS,
   type DueDateFilter,
-} from "../issues/stores/view-store";
+} from "../issues/stores/filter-tree";
 import { sanitizeIssueDateFilter, type IssueDateFilter } from "../issues/stores/date-filter";
 import { countAdvancedConditions, sanitizeAdvancedFilter } from "../issues/stores/filter-tree";
 import type { IssuePriority, IssueStatus, ProjectStatus, PropertyFilterValue } from "../types";
 import { isKnownPropertyFilterOp, isPropertyOperatorFilter, propertyFilterValueKey } from "../types";
-import { PRIORITY_DISPLAY_ORDER } from "../issues/config";
+import { PRIORITY_DISPLAY_ORDER } from "../issues/config/priority";
 import { PROJECT_STATUS_ORDER } from "../projects/config";
 
 /**

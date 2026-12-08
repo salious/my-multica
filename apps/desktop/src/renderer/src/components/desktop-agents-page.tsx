@@ -26,6 +26,7 @@ export function DesktopAgentsPage() {
   const [hostName, setHostName] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!window.daemonAPI) return;
     const apply = (s: DaemonStatus) => {
       setStatus(s);
       if (s.daemonId) {
@@ -48,7 +49,7 @@ export function DesktopAgentsPage() {
       // while the daemon is stopped or hasn't registered yet. The shared
       // page synthesizes a placeholder local row so the filter dropdown
       // still has a Local option to pick in the empty window.
-      hasLocalMachine
+      hasLocalMachine={Boolean(window.daemonAPI)}
     />
   );
 }

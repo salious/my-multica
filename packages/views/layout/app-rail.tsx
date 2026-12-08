@@ -8,6 +8,8 @@ import { UI_EASE_IN, UI_EASE_OUT, UI_MOTION_DURATION } from "@multica/ui/lib/mot
 import {
   DndContext,
   PointerSensor,
+  MouseSensor,
+  TouchSensor,
   closestCenter,
   useSensor,
   useSensors,
@@ -404,7 +406,11 @@ export function AppRail({
   const savedOrder = useRailOrderStore((s) => s.order);
   const setOrder = useRailOrderStore((s) => s.setOrder);
   const order = useMemo(() => resolveRailOrder(savedOrder), [savedOrder]);
-  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
+  const { androidTablet } = useNavigation();
+  const pointer = useSensor(PointerSensor, { activationConstraint: { distance: 5 } });
+  const mouse = useSensor(MouseSensor, { activationConstraint: { distance: 5 } });
+  const touch = useSensor(TouchSensor, { activationConstraint: { delay: 350, tolerance: 10 } });
+  const sensors = useSensors(androidTablet ? mouse : pointer, androidTablet ? touch : null);
   const { arm: armClickGuard, release: releaseClickGuard } = useDragClickGuard();
 
   const onDragEnd = useCallback(

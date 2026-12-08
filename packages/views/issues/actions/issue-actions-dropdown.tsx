@@ -5,8 +5,11 @@ import type { Issue } from "@multica/core/types";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
   DropdownMenuContent,
 } from "@multica/ui/components/ui/dropdown-menu";
+import { FontSizeMenuItems } from "../../common/font-size-menu-items";
+import { useNavigation } from "../../navigation";
 import { shouldOpenRowMenu, useRowMenu } from "../../common/point-menu";
 import { isDesktopShell } from "../../platform/local-directory";
 import { useIssueActions } from "./use-issue-actions";
@@ -56,6 +59,7 @@ export function IssueActionsDropdown({
   onShowInSidebar,
   rowMenu,
 }: IssueActionsDropdownProps) {
+  const tablet = useNavigation().androidTablet;
   const actions = useIssueActions(issue);
   const [ownOpen, setOwnOpen] = useState(false);
   const open = rowMenu ? rowMenu.menu.open : ownOpen;
@@ -73,6 +77,7 @@ export function IssueActionsDropdown({
         anchor={rowMenu?.anchor}
         className="w-auto"
       >
+        {tablet && <><FontSizeMenuItems /><DropdownMenuSeparator /></>}
         <IssueActionsMenuItems
           issue={issue}
           actions={actions}
@@ -80,7 +85,7 @@ export function IssueActionsDropdown({
           onClose={close}
           onDeletedFallbackPath={onDeletedFallbackPath}
           archivedInboxItemId={archivedInboxItemId}
-          onShowInSidebar={onShowInSidebar}
+          onShowInSidebar={tablet ? undefined : onShowInSidebar}
         />
       </DropdownMenuContent>
     </DropdownMenu>

@@ -421,7 +421,7 @@ function SortableTabItem({
             <ContextMenuTrigger render={tabButton} />
           </TooltipHint>
           <ContextMenuContent>
-            {issueWindowPath && (
+            {issueWindowPath && window.desktopAPI && (
               <>
                 <ContextMenuItem onClick={handleOpenAsWindow}>
                   <AppWindow />

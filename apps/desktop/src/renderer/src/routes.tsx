@@ -54,7 +54,7 @@ function DesktopSettingsRoute() {
   const { t } = useT("settings");
   return (
     <SettingsPage
-      extraDeviceTabs={[
+      extraDeviceTabs={!window.daemonAPI ? [] : [
         {
           value: "daemon",
           label: t(($) => $.desktop.daemon.title),

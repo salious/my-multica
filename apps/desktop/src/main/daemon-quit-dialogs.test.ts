@@ -14,18 +14,18 @@ describe("daemon quit dialog copy", () => {
   });
 
   it.each([
-    ["zh-CN", "退出 Multica"],
-    ["zh-SG", "退出 Multica"],
-    ["zh-Hant", "結束 Multica"],
-    ["zh-TW", "結束 Multica"],
-    ["zh-HK", "結束 Multica"],
-    ["zh-MO", "結束 Multica"],
-    ["ja-JP", "Multica を終了"],
-    ["ko-KR", "Multica 종료"],
-    ["fr-FR", "Quitter Multica"],
-    ["es-ES", "Salir de Multica"],
-    ["ru-RU", "Выйти из Multica"],
-    ["", "Quit Multica"],
+    ["zh-CN", "退出 智能体之家"],
+    ["zh-SG", "退出 智能体之家"],
+    ["zh-Hant", "結束 智能体之家"],
+    ["zh-TW", "結束 智能体之家"],
+    ["zh-HK", "結束 智能体之家"],
+    ["zh-MO", "結束 智能体之家"],
+    ["ja-JP", "智能体之家 を終了"],
+    ["ko-KR", "智能体之家 종료"],
+    ["fr-FR", "Quitter 智能体之家"],
+    ["es-ES", "Salir de 智能体之家"],
+    ["ru-RU", "Выйти из 智能体之家"],
+    ["", "Quit 智能体之家"],
   ])("resolves OS language %s using the native menu locale policy", (language, title) => {
     const options = quitConfirmationOptions(language, 3);
     expect(options.title).toBe(title);

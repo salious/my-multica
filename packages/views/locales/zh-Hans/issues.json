@@ -1,9 +1,16 @@
 {
+  "suggest_title": {
+    "generate": "生成标题",
+    "pending": "生成中...",
+    "apply": "使用此标题",
+    "dismiss": "忽略",
+    "error": "未能生成标题，可手动填写。"
+  },
   "web": {
     "open_in_desktop": "在桌面端打开"
   },
   "desktop": {
-    "link_other_instance": "桌面端连接的是另一个 Multica 实例。",
+    "link_other_instance": "桌面端连接的是另一个智能体之家实例。",
     "link_workspace_unavailable": "此工作区在桌面端不可用。"
   },
   "inline_run": {
@@ -11,7 +18,7 @@
     "worked_for": "工作了 {{duration}}",
     "thinking_request": "正在思考请求",
     "tool_returned": "已收到工具结果",
-    "drafting": "正在撰写回复…",
+    "drafting": "正在撰写回复...",
     "commands": "已运行 {{count}} 条命令",
     "commands_running": "正在运行 {{n}} 条命令",
     "command_success": "{{n}} 成功",
@@ -766,7 +773,7 @@
     "delete_failed": "删除评论失败",
     "reply_count_other": "{{count}} 条回复",
     "replying_to": "回复 {{name}}：{{preview}}",
-    "leave_comment_placeholder": "发消息到此议题…",
+    "leave_comment_placeholder": "发消息到此议题...",
     "send_tooltip": "发送",
     "trigger_source_issue_assignee": "负责人",
     "trigger_source_mention_agent": "@提及",
@@ -826,7 +833,7 @@
     "topic_source_message": "话题原消息",
     "topic_title": "话题",
     "back_to_chat": "返回群聊",
-    "topic_placeholder": "发消息到此话题…",
+    "topic_placeholder": "发消息到此话题...",
     "reply_action": "回复",
     "actions_label": "评论操作",
     "create_issue_from_selection": "用选中内容创建子任务",
@@ -1129,7 +1136,7 @@
       "remove_item": "移除 {{value}}",
       "archived_hint": "已归档属性——值为只读",
       "unknown_value": "无法显示",
-      "unknown_value_hint": "该值由更新版本的 Multica 设置，当前版本无法编辑——请更新应用，或清除该值",
+      "unknown_value_hint": "该值由更新版本的智能体之家设置，当前版本无法编辑——请更新应用，或清除该值",
       "none": "未设置",
       "op_is": "等于",
       "op_contains": "包含",
@@ -1569,7 +1576,7 @@
     "link_placeholder": "粘贴 PR 链接",
     "link_hint": "标题或分支名含 {{identifier}} 的 PR 会自动关联。",
     "link_submit": "关联",
-    "link_not_found": "Multica 还没有收到这个 PR。请确认它所在的仓库已连接。",
+    "link_not_found": "智能体之家还没有收到这个 PR。请确认它所在的仓库已连接。",
     "link_failed": "关联 PR 失败。",
     "row_menu": "PR 操作",
     "section_menu": "PR 自动化",
@@ -2013,7 +2020,7 @@
     "detected_label": "自动识别的服务 · {{name}}",
     "detected_no_logs": "这个服务不是按环境配置启动的，所以看不到日志，也不能重启。",
     "offline_hint": "这台机器重新上线后才能操作。",
-    "outdated_hint": "这台机器上的 Multica 更新后，才能在这里操作。",
+    "outdated_hint": "这台机器上的智能体之家更新后，才能在这里操作。",
     "no_permission_hint": "只有能使用这台机器的成员可以停止或重启。",
     "waiting_machine": "等待机器响应",
     "waiting_ready": "等待服务就绪",
@@ -2063,12 +2070,12 @@
       "exit_divider_code": "{{time}} 退出 · 退出码 {{code}}",
       "stopped_divider": "{{time}} 停止"
     },
-    "app_desktop_hint": "桌面应用。请在运行它的那台机器上，通过 Multica Desktop 切换到它的窗口。",
-    "app_remote_hint": "运行在 {{machine}} 上。在那台机器上用 Multica Desktop 切到它的窗口。",
+    "app_desktop_hint": "桌面应用。请在运行它的那台机器上，通过智能体之家 Desktop 切换到它的窗口。",
+    "app_remote_hint": "运行在 {{machine}} 上。在那台机器上用智能体之家 Desktop 切到它的窗口。",
     "focus": "切到窗口",
     "focus_gone": "{{name}} 已经不在运行",
-    "focus_unsupported": "这台机器上的 Multica 暂不支持切换应用窗口，请更新后重试。",
-    "focus_unavailable": "本机 Multica 服务未运行",
+    "focus_unsupported": "这台机器上的智能体之家暂不支持切换应用窗口，请更新后重试。",
+    "focus_unavailable": "本机智能体之家服务未运行",
     "focus_failed": "无法切到 {{name}}",
     "retry": "重试",
     "dismiss": "忽略"
