@@ -15,8 +15,8 @@ export const PWA_START_URL = "/inbox";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Multica",
-    short_name: "Multica",
+    name: "智能体之家",
+    short_name: "智能体之家",
     description:
       "Assign tasks to coding agents, track progress, and keep your team's work in one place.",
     start_url: PWA_START_URL,
@@ -30,19 +30,19 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["productivity"],
     icons: [
       {
-        src: "/icons/icon-192.png",
+        src: "/icons/agent-home-192.png",
         sizes: "192x192",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/icons/icon-512.png",
+        src: "/icons/agent-home-512.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/icons/icon-maskable-512.png",
+        src: "/icons/agent-home-maskable-512.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "maskable",

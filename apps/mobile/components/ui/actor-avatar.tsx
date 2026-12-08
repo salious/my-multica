@@ -116,7 +116,7 @@ function BareAvatar({
       : null
     : avatarUrl;
   const displayName =
-    name ?? (type === "system" ? "Multica" : getName(type, id));
+    name ?? (type === "system" ? "智能体之家" : getName(type, id));
   const emoji = rawUrl?.startsWith("emoji:")
     ? rawUrl.slice("emoji:".length).trim() || null
     : null;
@@ -154,12 +154,11 @@ function BareAvatar({
 
   if (type === "system") {
     return (
-      <View
+      <Image
+        source={require("../../assets/agent-home.png")}
+        accessible={false}
         style={{ width: size, height: size, borderRadius: radius }}
-        className="items-center justify-center bg-muted"
-      >
-        <Ionicons name="cog" size={Math.round(size * 0.55)} color={iconColor} />
-      </View>
+      />
     );
   }
 

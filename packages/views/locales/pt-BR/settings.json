@@ -444,7 +444,7 @@
         "description": "Abrir ou fechar a janela de chat flutuante. Ao abrir, o foco vai para o campo de mensagem."
       },
       "newChat": {
-        "label": "Perguntar ao Multica",
+        "label": "Perguntar ao 智能体之家",
         "description": "Iniciar um novo chat na janela de chat flutuante."
       },
       "findInIssue": {
@@ -622,7 +622,7 @@
   "chat": {
     "floating_label": "Janela de chat flutuante",
     "floating_hint": "Mostrar o botão de chat flutuante em todas as páginas.",
-    "ask_agent_label": "Agente do Perguntar ao Multica",
+    "ask_agent_label": "Agente do Perguntar ao 智能体之家",
     "ask_agent_hint": "O agente usado ao iniciar um novo chat pela barra inferior neste espaço de trabalho.",
     "ask_agent_last_used": "Último usado"
   },
@@ -1086,7 +1086,7 @@
     },
     "system": {
       "title": "Notificações do sistema",
-      "label": "Mostrar notificações do sistema quando o Multica estiver em segundo plano"
+      "label": "Mostrar notificações do sistema quando o 智能体之家 estiver em segundo plano"
     },
     "browser": {
       "label": "Notificações do navegador",
@@ -1234,13 +1234,13 @@
     "add_account": "Adicionar conta ou organização",
     "disconnect_account": "Desconectar {{login}}",
     "errors": {
-      "missing_authorization": "O GitHub não retornou autorização do usuário. Tente conectar novamente e conclua a autorização. Se o problema se repetir em uma instalação existente, peça ajuda ao operador do Multica.",
+      "missing_authorization": "O GitHub não retornou autorização do usuário. Tente conectar novamente e conclua a autorização. Se o problema se repetir em uma instalação existente, peça ajuda ao operador do 智能体之家.",
       "installation_not_authorized": "Use a conta proprietária do GitHub para uma instalação pessoal ou uma conta com acesso de administrador a todos os repositórios autorizados para uma organização. Selecione pelo menos um repositório.",
       "invalid_state": "Esta solicitação de conexão do GitHub expirou ou é inválida. Inicie a conexão novamente em Configurações → Código.",
       "incomplete_callback": "O GitHub retornou uma resposta de conexão incompleta. Inicie a conexão novamente em Configurações → Código.",
       "bad_workspace": "Não foi possível encontrar o espaço de trabalho desta conexão. Abra o espaço de trabalho desejado e tente novamente em Configurações → Código.",
       "verification_failed": "Não foi possível verificar o acesso à sua instalação do GitHub. Tente conectar novamente; se o erro se repetir, peça ao operador do Multica para verificar a configuração do GitHub App.",
-      "persist_failed": "Não foi possível salvar a conexão do GitHub. Tente novamente em Configurações → Código; se o erro se repetir, entre em contato com o operador do Multica."
+      "persist_failed": "Não foi possível salvar a conexão do GitHub. Tente novamente em Configurações → Código; se o erro se repetir, entre em contato com o operador do 智能体之家."
     }
   },
   "vcs": {
@@ -1313,7 +1313,7 @@
     "install_error_expired": "O código QR expirou antes da autorização. Escaneie novamente.",
     "install_error_access_denied": "Instalação cancelada no Lark.",
     "install_error_protocol": "O Lark recusou a instalação — tente novamente.",
-    "install_error_bot_info": "Autorizado, mas o Multica não conseguiu obter a identidade do bot. Tente novamente.",
+    "install_error_bot_info": "Autorizado, mas o 智能体之家 não conseguiu obter a identidade do bot. Tente novamente.",
     "install_error_conflict": "Não foi possível salvar a instalação. Outro bot já pode estar vinculado a este agente.",
     "install_error_installer_bind": "O bot foi instalado, mas não foi possível vincular sua identidade do Lark. Tente novamente ou entre em contato com o suporte.",
     "install_error_session_lost": "A sessão de instalação expirou ou foi perdida. Escaneie novamente para recomeçar.",
@@ -1358,7 +1358,7 @@
     "group_mentions_other": "{{count}} menções",
     "group_forget": "Esquecer",
     "group_forget_title": "Esquecer este grupo?",
-    "group_forget_description": "Remove este grupo da lista do Multica sem excluir nenhuma mensagem no DingTalk.",
+    "group_forget_description": "Remove este grupo da lista do 智能体之家 sem excluir nenhuma mensagem no DingTalk.",
     "group_forget_cancel": "Cancelar",
     "group_forget_confirm": "Esquecer grupo",
     "group_forget_success": "Grupo removido da lista",
@@ -1424,7 +1424,7 @@
     "byo_success_toast": "Bot do WeCom conectado",
     "byo_conflict_same_workspace": "Este bot já está conectado a outro agente neste espaço de trabalho. Desconecte-o lá primeiro e depois conecte-o aqui.",
     "byo_conflict_archived_agent": "Este bot está conectado a um agente arquivado neste espaço de trabalho. Restaure esse agente ou desconecte o bot antes de conectá-lo aqui.",
-    "byo_conflict_other_workspace": "Este bot já está conectado a outro espaço de trabalho do Multica. Desconecte-o lá antes de conectá-lo aqui.",
+    "byo_conflict_other_workspace": "Este bot já está conectado a outro espaço de trabalho do 智能体之家. Desconecte-o lá antes de conectá-lo aqui.",
     "byo_rejected": "Não foi possível conectar o bot. Verifique o ID do bot e o segredo no console administrativo do WeCom e confirme que é um bot inteligente com conexão persistente ativada.",
     "byo_credentials_rejected": "O WeCom recusou este ID do bot e segredo. Verifique ambos no console administrativo do WeCom e confirme que é um bot inteligente com conexão persistente ativada.",
     "byo_credentials_unverifiable": "Não foi possível acessar o WeCom para verificar este bot. Suas credenciais não foram alteradas — tente novamente em instantes.",
@@ -1463,7 +1463,7 @@
     "disconnect": "Desconectar",
     "disconnecting": "Desconectando...",
     "disconnect_confirm_title": "Desconectar este bot do Telegram?",
-    "disconnect_confirm_description": "O bot deixará de receber mensagens do Telegram neste espaço de trabalho. O histórico de chat no Multica é mantido; você poderá reconectar depois pelo mesmo agente.",
+    "disconnect_confirm_description": "O bot deixará de receber mensagens do Telegram neste espaço de trabalho. O histórico de chat no 智能体之家 é mantido; você poderá reconectar depois pelo mesmo agente.",
     "disconnect_confirm_cancel": "Cancelar",
     "toast_disconnected": "Bot do Telegram desconectado",
     "toast_disconnect_failed": "Falha ao desconectar",
@@ -1856,7 +1856,7 @@
     "title": "Formas de fornecer ferramentas aos agentes",
     "current": "Esta página",
     "mcp": "Adicionados por administradores e compartilhados no espaço de trabalho, depois atribuídos por agente.",
-    "apps": "Contas da equipe ou pessoais conectadas pelo Multica e adicionadas a cada agente.",
+    "apps": "Contas da equipe ou pessoais conectadas pelo 智能体之家 e adicionadas a cada agente.",
     "plugins": "Pacotes instalados que podem adicionar ferramentas, hooks agendados e armazenamento, cada um com suas próprias permissões."
   },
   "weixin": {

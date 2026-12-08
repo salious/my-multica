@@ -8,10 +8,10 @@
     "agent_link_no_access": "You don't have access to chat with this agent."
   },
   "fab": {
-    "running": "Multica is working...",
+    "running": "智能体之家 is working...",
     "unread_one": "{{count}} unread chat",
     "unread_other": "{{count}} unread chats",
-    "default": "Ask Multica"
+    "default": "Ask 智能体之家"
   },
   "bar": {
     "history": "Chat history",

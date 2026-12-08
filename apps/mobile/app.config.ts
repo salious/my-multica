@@ -17,21 +17,23 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   return {
     ...config,
     name: isProd
-      ? "Multica"
+      ? "智能体之家"
       : isStaging
-        ? "Multica (Staging)"
-        : "Multica (Dev)",
+        ? "智能体之家 (Staging)"
+        : "智能体之家 (Dev)",
     slug: "multica-mobile",
     version: "0.1.0",
     orientation: "portrait",
     userInterfaceStyle: "automatic",
     scheme: "multica",
-    // 1024x1024 full-bleed, no-alpha source that belongs to mobile alone. Do
-    // not point this back at the desktop icon (apps/desktop/build/icon.png):
-    // that one is padded for macOS, and iOS would mask it a second time, which
-    // is the white ring from #6995. Expo prebuild generates every required iOS
-    // icon size from this single PNG.
-    icon: "./assets/icon.png",
+    icon: "./assets/agent-home.png",
+    android: {
+      package: isProd ? "com.salious.agenthome" : isStaging ? "com.salious.agenthome.staging" : "com.salious.agenthome.dev",
+      adaptiveIcon: {
+        foregroundImage: "./assets/agent-home-adaptive.png",
+        backgroundColor: "#11118c",
+      },
+    },
     ios: {
       // Expo keeps the top-level portrait policy for iPhone while adding all
       // iPad orientations required for multitasking when tablet support is on.
@@ -63,6 +65,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           : (process.env.EXPO_BUNDLE_IDENTIFIER_DEV ?? "ai.multica.mobile.dev"),
     },
     plugins: [
+      "./scripts/with-android-tablet.cjs",
       "expo-router",
       "expo-image",
       "expo-localization",
@@ -77,7 +80,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           // iOS 14+. Camera + microphone are disabled — we only ever read
           // from the existing photo library.
           photosPermission:
-            "Allow Multica to access your photos to attach images to issues and comments.",
+            "Allow 智能体之家 to access your photos to attach images to issues and comments.",
           cameraPermission: false,
           microphonePermission: false,
         },

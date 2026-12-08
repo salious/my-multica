@@ -7,7 +7,7 @@ describe("GET /favicon.ico", () => {
     const response = GET();
 
     expect(response.status).toBe(308);
-    expect(response.headers.get("location")).toBe("/favicon.svg");
+    expect(response.headers.get("location")).toBe("/icons/agent-home-192.png");
   });
 
   it("keeps the location relative so it survives a reverse proxy", () => {

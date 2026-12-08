@@ -130,7 +130,7 @@ function installDownloadSaveDialogHandler(window: BrowserWindow): void {
 // asar), so swap the segment — same pattern as bundledCliPath() in
 // daemon-manager.ts. In dev `__dirname` has no `app.asar`, so the replace
 // is a no-op.
-const BUNDLED_ICON_PATH = join(__dirname, "../../resources/icon.png").replace(
+const BUNDLED_ICON_PATH = join(__dirname, "../../resources/agent-home.png").replace(
   "app.asar",
   "app.asar.unpacked",
 );
@@ -735,16 +735,13 @@ const DEV_APP_NAME = process.env.DESKTOP_APP_SUFFIX
   : "Multica Canary";
 
 if (is.dev) {
-  app.setName(DEV_APP_NAME);
+  app.setName(DEV_APP_NAME.replace("Multica", "智能体之家"));
   app.setPath("userData", join(app.getPath("appData"), DEV_APP_NAME));
 } else {
-  // Pin the production app name in code. Electron's Linux WM_CLASS is set
-  // from app.getName() when the first BrowserWindow is realized; the
-  // packaged ASAR's package.json `productName` already steers app.getName()
-  // to "Multica", but anchoring it here makes WM_CLASS ↔ StartupWMClass
-  // (declared in electron-builder.yml) survive a regression in
-  // productName / the build pipeline. Must run before requestSingleInstanceLock().
-  app.setName("Multica");
+  // The display name also supplies the Linux window class.
+  app.setName("智能体之家");
+  // Retain the profile and login of existing installations.
+  app.setPath("userData", join(app.getPath("appData"), "Multica"));
 }
 
 // --- Protocol registration -----------------------------------------------
