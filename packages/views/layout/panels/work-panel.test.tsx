@@ -20,8 +20,11 @@ import {
 } from "@multica/core/issues/stores/sidebar-tree-store";
 import { spaceForPath } from "@multica/core/paths";
 import { pinListOptions } from "@multica/core/pins/queries";
+import { agentListOptions } from "@multica/core/workspace/queries";
 import { projectListOptions } from "@multica/core/projects/queries";
 import type {
+  Agent,
+  AgentTask,
   InboxItem,
   Issue,
   IssueTableRowsRequest,
@@ -33,7 +36,7 @@ import { renderWithI18n } from "../../test/i18n";
 import { NavigationProvider, type NavigationAdapter } from "../../navigation";
 import { KeptRowsRelease, WorkPanel } from "./work-panel";
 
-const apiMock = vi.hoisted(() => ({ listIssueTableRows: vi.fn(), getIssue: vi.fn() }));
+const apiMock = vi.hoisted(() => ({ listIssueTableRows: vi.fn(), getIssue: vi.fn(), getBaseUrl: () => "https://api.example.test" }));
 const actions = vi.hoisted(() => ({
   sidebar: {
     items: [
@@ -299,6 +302,45 @@ function inboxItem(issue: Issue): InboxItem {
     details: null,
   };
 }
+
+describe("Desktop Work issue list", () => {
+  it("opens details and reflects running agents without replacing or moving the selected row", async () => {
+    vi.stubGlobal("desktopAPI", { pickDirectory: vi.fn() });
+    try {
+      const qc = renderPanel("/acme/issues");
+      const list = within(screen.getByRole("region", { name: "All issues" }));
+      const row = await list.findByRole("link", { name: ISSUE.title });
+      const other = list.getByRole("link", { name: OTHER.title });
+      fireEvent.keyDown(row, { key: "ArrowDown" });
+      expect(other).toHaveFocus();
+      fireEvent.click(row);
+      await waitFor(() => expect(row).toHaveAttribute("aria-current", "page"));
+
+      const agents = ["Ada", "Bea", "Cam"].map((name) => ({ id: name, name }) as Agent);
+      act(() => qc.setQueryData(agentListOptions("ws-1").queryKey, agents));
+      const snapshot = agentTaskSnapshotOptions("ws-1").queryKey;
+      const task = (id: string, agent_id: string, status: AgentTask["status"]) =>
+        ({ id, agent_id, issue_id: ISSUE.id, status }) as AgentTask;
+      act(() => qc.setQueryData(snapshot, [task("1", "Ada", "queued")]));
+      expect(list.queryByRole("img")).toBeNull();
+      act(() => qc.setQueryData(snapshot, [
+        task("1", "Ada", "running"), task("2", "Ada", "running"),
+        task("3", "Bea", "running"), task("4", "Cam", "running"),
+      ]));
+      const stack = await list.findByRole("img", { name: "Ada, Bea, Cam" });
+      expect(stack).toHaveAttribute("tabindex", "0");
+      expect(within(stack).getByText("+1")).toBeVisible();
+      act(() => qc.setQueryData(snapshot, [
+        task("1", "Ada", "completed"), task("2", "Ada", "failed"), task("3", "Bea", "cancelled"),
+      ]));
+      await waitFor(() => expect(list.queryByRole("img")).toBeNull());
+      expect(list.getAllByRole("link")).toEqual([row, other]);
+      expect(row).toHaveAttribute("aria-current", "page");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
 
 describe("WorkPanel sections", () => {
   const sections = () => Array.from(document.querySelectorAll<HTMLElement>("[data-mc='panel-section']"));

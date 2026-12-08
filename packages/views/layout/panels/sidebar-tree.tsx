@@ -329,7 +329,7 @@ export function SidebarIssueList({
   activeIssueId: string | null;
   openIssueId?: string | null;
   ownsOpen?: (issue: Issue) => boolean;
-  onCollapse: () => void;
+  onCollapse?: () => void;
 }) {
   const { t } = useT("layout");
   const p = useWorkspacePaths();
@@ -365,6 +365,17 @@ export function SidebarIssueList({
   const settled = usePanelDisclosureSettled();
 
   const onKeyDown = (event: React.KeyboardEvent) => {
+    if (!onCollapse) {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      const row = (event.target as HTMLElement).closest("li");
+      const next = event.key === "ArrowDown" ? row?.nextElementSibling : row?.previousElementSibling;
+      const link = next?.querySelector<HTMLElement>("a[data-issue-id], button:only-child");
+      if (link) {
+        event.preventDefault();
+        link.focus();
+      }
+      return;
+    }
     if (event.key !== "ArrowLeft") return;
     event.preventDefault();
     onCollapse();
@@ -376,7 +387,7 @@ export function SidebarIssueList({
   // child icons on the parent's label column: 1px border + 9px + the child
   // row's 8px reaches the parent row's 12px + 16px icon + 10px gap.
   return (
-    <ul id={id} data-sidebar-list={source} className="mb-2 ml-5 border-l border-surface-border pl-[9px]">
+    <ul id={id} data-sidebar-list={source} className={onCollapse ? "mb-2 ml-5 border-l border-surface-border pl-[9px]" : "mb-2"}>
       {params === undefined && paramsError ? (
         <li className="flex h-[26px] items-center gap-2 px-2 text-caption text-faint-foreground">
           <span className="min-w-0 truncate">{t(($) => $.panels.work.project_issues_error)}</span>
@@ -411,6 +422,7 @@ export function SidebarIssueList({
                 issue={issue}
                 href={p.issueDetail(issueRouteRef(issue))}
                 active={issue.id === activeIssueId}
+                direct={!onCollapse}
                 locating={locating && settled && issue.id === activeIssueId}
                 statusColor={statusCatalog.colorOf(issue.status)}
                 statusIcon={statusCatalog.iconOf(issue.status)}
@@ -592,6 +604,7 @@ const SidebarIssueRow = memo(function SidebarIssueRow({
   href,
   active,
   locating,
+  direct,
   statusColor,
   statusIcon,
   statusLabel,
@@ -603,6 +616,7 @@ const SidebarIssueRow = memo(function SidebarIssueRow({
   active: boolean;
   /** "Show in sidebar" asked for this row: scroll to it once. */
   locating: boolean;
+  direct: boolean;
   statusColor: string | null;
   statusIcon: string | null;
   statusLabel: string;
@@ -631,23 +645,40 @@ const SidebarIssueRow = memo(function SidebarIssueRow({
           label={statusLabel}
           className="size-3"
         />
-        <AppLink
-          href={unreadIssueHref(href, unread)}
-          newTabTitle={issue.title}
-          data-issue-id={issue.id}
-          aria-current={active ? "page" : undefined}
-          onKeyDown={onKeyDown}
-          className={ISSUE_ROW_LINK_CLASS}
-        >
-          <ShimmerText
-            active={!!agents?.running}
-            className={cn("min-w-0 flex-1 truncate", SIDEBAR_SHIMMER_CLASS, !agents && unread && "text-foreground")}
+        <TruncatedTooltip content={issue.title}>
+          <AppLink
+            href={unreadIssueHref(href, unread)}
+            newTabTitle={issue.title}
+            data-issue-id={issue.id}
+            aria-current={active ? "page" : undefined}
+            onKeyDown={onKeyDown}
+            className={ISSUE_ROW_LINK_CLASS}
           >
-            {issue.title}
-          </ShimmerText>
-          {agents ? <IssueAgentBadge agents={agents} /> : unread && <IssueUnreadDot unread={unread} />}
-        </AppLink>
+            <ShimmerText
+              active={!!agents?.running}
+              className={cn("min-w-0 flex-1 truncate", SIDEBAR_SHIMMER_CLASS, !agents && unread && "text-foreground")}
+            >
+              {issue.title}
+            </ShimmerText>
+            {!direct && (agents ? <IssueAgentBadge agents={agents} /> : unread && <IssueUnreadDot unread={unread} />)}
+          </AppLink>
+        </TruncatedTooltip>
+        {direct && agents?.running && <RunningAgentStack ids={agents.agentIds} />}
       </div>
     </IssueActionsContextMenu>
   );
 });
+
+function RunningAgentStack({ ids }: { ids: string[] }) {
+  const { getActorName } = useActorName();
+  const names = ids.map((id) => getActorName("agent", id)).join(", ");
+  return (
+    <TooltipHint label={names}>
+      <span tabIndex={0} role="img" aria-label={names} className="relative z-10 inline-flex shrink-0 rounded-sm focus-visible:outline-ring">
+        <span aria-hidden="true" className="inline-flex">
+          <AgentAvatarStack agentIds={ids} max={2} size="xs" />
+        </span>
+      </span>
+    </TooltipHint>
+  );
+}

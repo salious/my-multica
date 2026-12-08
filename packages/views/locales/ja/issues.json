@@ -1,4 +1,11 @@
 {
+  "suggest_title": {
+    "generate": "タイトルを生成",
+    "pending": "生成中…",
+    "apply": "このタイトルを使う",
+    "dismiss": "閉じる",
+    "error": "タイトルを生成できませんでした。手動で入力できます。"
+  },
   "web": {
     "open_in_desktop": "デスクトップで開く"
   },

@@ -453,6 +453,7 @@ const SIDEBAR_MAX_PAGE = 100;
 
 async function listSidebarTableIssues(query: IssueTableQuerySpec, limit: number): Promise<ListIssuesResponse> {
   const issues: Issue[] = [];
+  const seen = new Set<string>();
   let total = 0;
   let cursor: string | null = null;
   do {
@@ -464,7 +465,12 @@ async function listSidebarTableIssues(query: IssueTableQuerySpec, limit: number)
       parent_id: null,
       page: { limit: Math.min(limit - issues.length, SIDEBAR_MAX_PAGE), cursor },
     });
-    issues.push(...page.rows.map((row) => row.issue));
+    for (const { issue } of page.rows) {
+      if (!seen.has(issue.id)) {
+        seen.add(issue.id);
+        issues.push(issue);
+      }
+    }
     total = page.total;
     cursor = page.next_cursor;
   } while (cursor && issues.length < limit);

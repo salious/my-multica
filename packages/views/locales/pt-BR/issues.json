@@ -1,4 +1,11 @@
 {
+  "suggest_title": {
+    "generate": "Gerar título",
+    "pending": "Gerando…",
+    "apply": "Usar título",
+    "dismiss": "Descartar",
+    "error": "Não foi possível gerar o título. Você pode digitá-lo."
+  },
   "web": {
     "open_in_desktop": "Abrir no desktop"
   },

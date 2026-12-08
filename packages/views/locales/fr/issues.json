@@ -1,4 +1,11 @@
 {
+  "suggest_title": {
+    "generate": "Générer un titre",
+    "pending": "Génération…",
+    "apply": "Utiliser ce titre",
+    "dismiss": "Ignorer",
+    "error": "Impossible de générer un titre. Vous pouvez le saisir."
+  },
   "web": {
     "open_in_desktop": "Ouvrir dans l’application de bureau"
   },

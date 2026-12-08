@@ -21,6 +21,8 @@ import { useIssueViewActions } from "../../issue-views/use-view-actions";
 import { useT } from "../../i18n";
 import { PanelBody, PanelHeader, isPathWithin } from "../panel-nav";
 import { INBOX_LIST, InboxSection, useInboxSectionRows } from "./inbox-section";
+import { isDesktopShell } from "../../platform/local-directory";
+import { WorkIssueList, WORK_LIST_PREFIX } from "./work-issue-list";
 import { PinnedSection, usePanelPins } from "./pinned-section";
 import { useKeptActiveItem } from "./sidebar-tree";
 import { ProjectsSection, useIssueInTree } from "./work-tree";
@@ -195,6 +197,7 @@ export function WorkPanel() {
   const issueHomeExpanded = useSidebarTreeStore((s) => !!issueHomeSource && s.expanded.includes(issueHomeSource));
   const listing = issueHomeExpanded ? [...inTree.sources, issueHomeSource!] : inTree.sources;
   const listOrder = [
+    ...listing.filter((source) => source.startsWith(WORK_LIST_PREFIX)),
     ...viewActions.sidebar.items.map(sidebarViewItemSource),
     ...shownProjects.map((project) => projectSidebarSource(project.id)),
     ...(showNoProject ? [NO_PROJECT_SIDEBAR_SOURCE] : []),
@@ -234,6 +237,10 @@ export function WorkPanel() {
           through the React tree, and must not reach rememberClickedIssue. */}
       <IssueContextMenuProvider variant="sidebar">
         <PanelBody onClickCapture={rememberClickedIssue} onAuxClickCapture={rememberClickedIssue}>
+          {wsId && isDesktopShell() && (
+            <WorkIssueList key={wsId} wsId={wsId} projects={projects}
+              activeIssueId={litSource?.startsWith(WORK_LIST_PREFIX) ? currentIssueId : null} />
+          )}
           {wsId && <PinnedSection pins={pins} wsId={wsId} />}
 
           {wsId && (

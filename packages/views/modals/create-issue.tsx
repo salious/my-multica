@@ -62,6 +62,7 @@ import { maxSiblingStage } from "../issues/components/pickers/stage-picker";
 import { ProjectPicker } from "../projects/components/project-picker";
 import { useIssueTriggerPreview } from "../issues/hooks/use-issue-trigger-preview";
 import { useActorName } from "@multica/core/workspace/hooks";
+import { IssueTitleSuggestion } from "../issues/components/issue-title-suggestion";
 import { useCurrentWorkspace, useWorkspacePaths, issueRouteRef } from "@multica/core/paths";
 import { useWorkspaceId } from "@multica/core/hooks";
 import { useIssueStatuses } from "@multica/core/issue-statuses/hooks";
@@ -1093,6 +1094,14 @@ export function ManualCreatePanel({
                 onChange={(v) => updateTitle(v)}
                 // Chord only — plain Enter still just ends title editing (#5532).
                 onSubmitShortcut={handleSubmit}
+              />
+              <IssueTitleSuggestion
+                key={`suggest-${wsId}-${formResetKey}`}
+                wsId={wsId}
+                description={draft.manual.description}
+                readDescription={() => descEditorRef.current?.getMarkdown() ?? draft.manual.description}
+                readTitle={() => titleEditorRef.current?.getText() ?? title}
+                onApply={updateTitle}
               />
             </div>
 
