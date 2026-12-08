@@ -27,8 +27,6 @@ module.exports = (config) => {
     }]);
   }
   return withAndroidManifest(config, (mod) => {
-    const activity = AndroidConfig.Manifest.getMainActivityOrThrow(mod.modResults);
-    activity.$["android:screenOrientation"] = "unspecified";
     const app = AndroidConfig.Manifest.getMainApplicationOrThrow(mod.modResults);
     if (certificate) {
       app.$["android:networkSecurityConfig"] = "@xml/multica_selfhost_security";

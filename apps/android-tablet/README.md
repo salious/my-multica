@@ -1,9 +1,10 @@
 # Android tablet
 
-The tablet APK bundles the desktop React renderer, including its workspace rail,
-tabs, issue list, and detail panels. It connects to the configured HTTPS server
-for authentication, workspace data, and live updates. The Android phone client
-lives in `apps/mobile`.
+This project owns the Android tablet application, including its Gradle wrapper,
+native activity, launcher icon and Vite entry in `renderer/`. It bundles the
+shared desktop workspace UI and connects to the configured HTTPS server for
+authentication, workspace data, and live updates. The renderer lays out the
+workspace at the current window width. The font controls adjust text sizes.
 
 ## Build
 
@@ -12,9 +13,9 @@ Android SDK 36. From the repository root, install the workspace dependencies
 and build the APK.
 
 ```sh
-pnpm install --frozen-lockfile
+pnpm --filter @multica/android-tablet... install --frozen-lockfile
 cd apps/android-tablet
-gradle -PtabletServerUrl=https://workspace.example.org assembleRelease
+./gradlew -PtabletServerUrl=https://workspace.example.org assembleRelease
 ```
 
 For an internal CA, pass `-PtabletCaFile=/path/to/public-ca.pem`. Gradle bundles

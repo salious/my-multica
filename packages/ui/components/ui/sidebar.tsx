@@ -161,6 +161,7 @@ function useSidebarResize() {
 
 function SidebarProvider({
   defaultOpen = true,
+  autoCollapse = true,
   open: openProp,
   onOpenChange: setOpenProp,
   hasExternalTrigger = false,
@@ -170,6 +171,7 @@ function SidebarProvider({
   ...props
 }: React.ComponentProps<"div"> & {
   defaultOpen?: boolean
+  autoCollapse?: boolean
   open?: boolean
   onOpenChange?: (open: boolean) => void
   /**
@@ -236,6 +238,7 @@ function SidebarProvider({
   })
   const parkedOpenRef = React.useRef<boolean | null>(null)
   React.useEffect(() => {
+    if (!autoCollapse) return
     const mql = window.matchMedia(SIDEBAR_AUTO_COLLAPSE_QUERY)
     const apply = (matches: boolean) => {
       if (matches) {
@@ -251,7 +254,7 @@ function SidebarProvider({
     const onChange = (e: MediaQueryListEvent) => apply(e.matches)
     mql.addEventListener("change", onChange)
     return () => mql.removeEventListener("change", onChange)
-  }, [])
+  }, [autoCollapse])
 
   // Helper to toggle the sidebar.
   const toggleSidebar = React.useCallback(() => {

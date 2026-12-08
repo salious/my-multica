@@ -333,6 +333,7 @@ export function DesktopShell() {
               fallback renders, so every page showed a second identical icon
               50px under this one (MUL-6218). */}
           <SidebarProvider
+            autoCollapse={import.meta.env.MODE !== "android-tablet"}
             hasExternalTrigger
             className="flex-1 bg-app-shell [--sidebar-wrapper-fill:var(--app-shell)]"
           >

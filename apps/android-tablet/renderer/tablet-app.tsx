@@ -6,29 +6,23 @@ import { Toaster } from "@multica/ui/components/ui/sonner";
 import { MotionProvider } from "@multica/views/common/motion-provider";
 import { AppearanceSync } from "@multica/views/common/appearance-sync";
 import { RESOURCES } from "@multica/views/locales";
-import { AppContent } from "./App";
-import { createDesktopLocaleAdapter } from "./platform/i18n-adapter";
-import { useTabStore } from "./stores/tab-store";
-import { useWindowOverlayStore } from "./stores/window-overlay-store";
+import { AppContent } from "@/App";
+import { createDesktopLocaleAdapter } from "@/platform/i18n-adapter";
+import { useTabStore } from "@/stores/tab-store";
+import { useWindowOverlayStore } from "@/stores/window-overlay-store";
 
 function clearSession() {
   useTabStore.getState().reset();
   useWindowOverlayStore.getState().close();
 }
 
-const identity = { platform: "mobile", os: "android", version: "0.1.3" };
+const identity = { platform: "mobile", os: "android", version: "0.1.4" };
 
 export function TabletApp() {
   const adapter = createDesktopLocaleAdapter(navigator.language);
   const locale = pickLocale(adapter);
   useLayoutEffect(() => {
     document.documentElement.lang = locale;
-    const viewport = document.querySelector('meta[name="viewport"]');
-    document.documentElement.dataset.androidTablet = "true";
-    const resize = () => viewport?.setAttribute("content", `width=${Math.max(1024, screen.width)}`);
-    resize();
-    window.addEventListener("resize", resize);
-    return () => window.removeEventListener("resize", resize);
   }, [locale]);
   return (
     <MotionProvider>

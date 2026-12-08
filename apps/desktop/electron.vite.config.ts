@@ -3,7 +3,7 @@ import { defineConfig, externalizeDepsPlugin } from "electron-vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig({
   main: {
     plugins: [externalizeDepsPlugin()],
   },
@@ -17,9 +17,6 @@ export default defineConfig(({ mode }) => ({
     plugins: [externalizeDepsPlugin({ exclude: ["@electron-toolkit/preload"] })],
   },
   renderer: {
-    build: mode === "android-tablet"
-      ? { outDir: resolve("../android-tablet/build/renderer"), emptyOutDir: true }
-      : {},
     server: {
       // Allow parallel worktrees to run `pnpm dev:desktop` side-by-side
       // (e.g. Multica Canary alongside a primary checkout) by overriding
@@ -35,4 +32,4 @@ export default defineConfig(({ mode }) => ({
       dedupe: ["react", "react-dom", "@tanstack/react-query"],
     },
   },
-}));
+});

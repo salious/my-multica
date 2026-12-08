@@ -1,7 +1,4 @@
-import {
-  IssueViewListSchema, IssueTableRowsResponseSchema, SuggestedIssueTitleSchema,
-  IssueUnreadPageSchema, EMPTY_ISSUE_UNREAD_PAGE, type IssueView,
-} from "@multica/core/api/schemas";
+import { SuggestedIssueTitleSchema } from "@multica/core/api/schemas";
 /**
  * Mobile-owned fetch wrapper. Mirrors the surface area of
  * packages/core/api/client.ts that mobile actually uses, but lives in
@@ -20,8 +17,6 @@ import {
 import type {
   Agent,
   AgentTask,
-  IssueTableQuerySpec,
-  IssueTableRowsResponse,
   Attachment,
   ChatMessage,
   ChatPendingTask,
@@ -631,45 +626,6 @@ class ApiClient {
     return parseWithFallback(raw, SquadListSchema, EMPTY_SQUAD_LIST, {
       endpoint: "listSquads",
     });
-  }
-
-  async workRows(query: IssueTableQuerySpec, cursor: string | null, signal: AbortSignal) {
-    const page = await this.fetchValidatedWith<IssueTableRowsResponse | null>(
-      "/api/issues/table/rows", IssueTableRowsResponseSchema, null, {
-        method: "POST",
-        body: JSON.stringify({ query, group: { kind: "none" }, group_key: null,
-          hierarchy: { enabled: false }, parent_id: null, page: { limit: 40, cursor } }),
-      }, { signal },
-    );
-    if (!page) throw new Error("Invalid issue page");
-    return page;
-  }
-
-  async savedWorkViews(signal: AbortSignal) {
-    const list = (scope: string) => this.fetchValidated<IssueView[]>(
-      "/api/issue-views?scope_type=" + scope, IssueViewListSchema, [], { signal },
-    );
-    try {
-      return await list("all");
-    } catch (error) {
-      if (!(error instanceof ApiError) || error.status !== 400) throw error;
-      return (await Promise.all([list("workspace"), list("my")])).flat();
-    }
-  }
-
-  async unreadWorkIds(signal: AbortSignal) {
-    const ids = new Set<string>();
-    const cursors = new Set<string>();
-    let cursor: string | null = null;
-    do {
-      const suffix: string = cursor ? "?cursor=" + encodeURIComponent(cursor) : "";
-      const page = await this.fetchValidated("/api/issues/unread" + suffix, IssueUnreadPageSchema, EMPTY_ISSUE_UNREAD_PAGE, { signal });
-      for (const item of page.items) ids.add(item.issue_id);
-      cursor = page.next_cursor;
-      if (cursor && cursors.has(cursor)) break;
-      if (cursor) cursors.add(cursor);
-    } while (cursor);
-    return [...ids];
   }
 
   async suggestIssueTitle(description: string) {

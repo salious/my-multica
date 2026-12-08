@@ -66,7 +66,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
           : (process.env.EXPO_BUNDLE_IDENTIFIER_DEV ?? "ai.multica.mobile.dev"),
     },
     plugins: [
-      "./scripts/with-android-tablet.cjs",
+      "./scripts/with-android-selfhost-ca.cjs",
       "expo-router",
       "expo-image",
       "expo-localization",

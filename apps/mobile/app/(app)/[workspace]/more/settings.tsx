@@ -1,4 +1,3 @@
-import { useTabletWork } from "@/lib/use-tablet-work";
 /**
  * Settings page — account info, workspace switching, appearance, profile and
  * notifications subscreens, and sign out.
@@ -54,7 +53,6 @@ function initialsOf(name: string | undefined): string {
 }
 
 export default function SettingsPage() {
-  const tabletWork = useTabletWork();
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const currentSlug = useWorkspaceStore((s) => s.currentWorkspaceSlug);
@@ -79,7 +77,7 @@ export default function SettingsPage() {
   const onSwitch = async (ws: Workspace) => {
     if (ws.slug === currentSlug) return;
     await setCurrentWorkspace(ws.id, ws.slug);
-    router.replace(`/${ws.slug}/${tabletWork ? "work" : "inbox"}`);
+    router.replace(`/${ws.slug}/inbox`);
   };
 
   const onSignOut = () => {

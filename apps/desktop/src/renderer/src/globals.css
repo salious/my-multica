@@ -76,22 +76,3 @@ html[lang="zh-TW"] {
 @source "../../../../../packages/views/**/*.{ts,tsx}";
 @source "../../../../../packages/ee/**/*.{ts,tsx}";
 @source "./**/*.tsx";
-
-/* WebView text inflation otherwise enlarges long paragraphs independently
-   of the user's interface size. Use the same body token for sidebar rows. */
-html[data-android-tablet] {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-html[data-android-tablet] [data-tablet-issue-list] [data-mc="nav-item"] {
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
-  min-height: 2rem;
-}
-html[data-android-tablet] .rich-text-editor {
-  font-size: var(--text-body);
-}
-html[data-android-tablet] [data-mc="issue-title"] {
-  --text-display-sm: var(--text-title);
-  --text-display-sm--line-height: var(--text-title--line-height);
-}
