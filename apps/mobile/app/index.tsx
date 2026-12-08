@@ -1,3 +1,4 @@
+import { useTabletWork } from "@/lib/use-tablet-work";
 import { ActivityIndicator, View } from "react-native";
 import { Redirect } from "expo-router";
 import { useAuthStore } from "@/data/auth-store";
@@ -12,6 +13,7 @@ import { useWorkspaceStore } from "@/data/workspace-store";
  *   user, slug         → /[slug]/inbox
  */
 export default function Index() {
+  const tabletWork = useTabletWork();
   const user = useAuthStore((s) => s.user);
   const isLoading = useAuthStore((s) => s.isLoading);
   const slug = useWorkspaceStore((s) => s.currentWorkspaceSlug);
@@ -26,5 +28,5 @@ export default function Index() {
 
   if (!user) return <Redirect href="/login" />;
   if (!slug) return <Redirect href="/select-workspace" />;
-  return <Redirect href={`/${slug}/inbox`} />;
+  return <Redirect href={`/${slug}/${tabletWork ? "work" : "inbox"}`} />;
 }

@@ -22,12 +22,13 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         ? "智能体之家 (Staging)"
         : "智能体之家 (Dev)",
     slug: "multica-mobile",
-    version: "0.1.0",
+    version: "0.1.1",
     orientation: "portrait",
     userInterfaceStyle: "automatic",
     scheme: "multica",
     icon: "./assets/agent-home.png",
     android: {
+      versionCode: 2,
       package: isProd ? "com.salious.agenthome" : isStaging ? "com.salious.agenthome.staging" : "com.salious.agenthome.dev",
       adaptiveIcon: {
         foregroundImage: "./assets/agent-home-adaptive.png",

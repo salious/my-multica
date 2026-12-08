@@ -32,6 +32,7 @@ import { Stack, router, useLocalSearchParams } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
 import { stripChannelMediaMarkers } from "@multica/core/types";
 import { Text } from "@/components/ui/text";
+import { TitleSuggestion } from "@/components/issue/title-suggestion";
 import { DescriptionField } from "@/components/issue/description-field";
 import { MentionSuggestionBar } from "@/components/issue/mention-suggestion-bar";
 import { MOBILE_PLACEHOLDER_COLOR } from "@/components/ui/input-tokens";
@@ -174,6 +175,7 @@ export default function EditIssue() {
                 />
               </Field>
 
+              <TitleSuggestion title={title} description={currentDescription} onApply={setTitle} confirm disabled={update.isPending} />
               <Field label={t("common:fields.description")}>
                 <DescriptionField
                   description={description}

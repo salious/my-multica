@@ -1,3 +1,4 @@
+import { useTabletWork } from "@/lib/use-tablet-work";
 /**
  * Workspace switcher — presented as a formSheet by the parent Stack.
  *
@@ -39,6 +40,7 @@ import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export default function SwitchWorkspaceRoute() {
+  const tabletWork = useTabletWork();
   const activeSlug = useWorkspaceStore((s) => s.currentWorkspaceSlug);
   const { colorScheme } = useColorScheme();
   const theme = THEME[colorScheme];
@@ -56,7 +58,7 @@ export default function SwitchWorkspaceRoute() {
           text: t("switch.confirm"),
           onPress: () => {
             router.dismiss();
-            router.replace(`/${ws.slug}/inbox`);
+            router.replace(`/${ws.slug}/${tabletWork ? "work" : "inbox"}`);
           },
         },
       ],

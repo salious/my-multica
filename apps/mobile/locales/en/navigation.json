@@ -1,4 +1,12 @@
 {
+  "work": {
+    "title": "Work",
+    "all": "All issues",
+    "views": "Saved views",
+    "select": "Select an issue",
+    "more": "Load more",
+    "switch": "Choose a list"
+  },
   "back": "Back",
   "tabs": {
     "inbox": "Inbox",

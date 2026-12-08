@@ -23,6 +23,8 @@
 import { useRef } from "react";
 import { Tabs } from "expo-router";
 import { Image } from "expo-image";
+import { Ionicons } from "@expo/vector-icons";
+import { useTabletWork } from "@/lib/use-tablet-work";
 import { View } from "react-native";
 import type { TriggerRef } from "@rn-primitives/dropdown-menu";
 import { useWorkspaceStore } from "@/data/workspace-store";
@@ -45,6 +47,7 @@ const BADGE_STYLE = {
 };
 
 export default function TabsLayout() {
+  const tabletWork = useTabletWork();
   const { colorScheme } = useColorScheme();
   const theme = THEME[colorScheme];
   const { t } = useT("navigation");
@@ -76,6 +79,11 @@ export default function TabsLayout() {
           tabBarLabelStyle: { fontSize: 11 },
         }}
       >
+        <Tabs.Screen name="work" options={{
+          title: t("work.title"),
+          href: tabletWork ? undefined : null,
+          tabBarIcon: ({ color, size }) => <Ionicons name="briefcase-outline" color={color} size={size} />,
+        }} />
         <Tabs.Screen
           name="inbox"
           options={{

@@ -1,4 +1,11 @@
 {
+  "suggest_title": {
+    "generate": "生成标题",
+    "pending": "生成中...",
+    "apply": "使用此标题",
+    "dismiss": "忽略",
+    "error": "未能生成标题，可手动填写。"
+  },
   "tabs": {
     "all": "全部",
     "created": "我创建的",

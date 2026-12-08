@@ -1,3 +1,4 @@
+import { useTabletWork } from "@/lib/use-tablet-work";
 import { ActivityIndicator, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useQuery } from "@tanstack/react-query";
@@ -11,6 +12,7 @@ import { useWorkspaceStore } from "@/data/workspace-store";
 import { useT } from "@/lib/i18n";
 
 export default function SelectWorkspace() {
+  const tabletWork = useTabletWork();
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const setCurrentWorkspace = useWorkspaceStore((s) => s.setCurrentWorkspace);
@@ -19,7 +21,7 @@ export default function SelectWorkspace() {
 
   const onSelect = async (id: string, slug: string) => {
     await setCurrentWorkspace(id, slug);
-    router.replace(`/${slug}/inbox`);
+    router.replace(`/${slug}/${tabletWork ? "work" : "inbox"}`);
   };
 
   return (

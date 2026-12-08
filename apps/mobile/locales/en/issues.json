@@ -1,4 +1,11 @@
 {
+  "suggest_title": {
+    "generate": "Generate title",
+    "pending": "Generating...",
+    "apply": "Use title",
+    "dismiss": "Dismiss",
+    "error": "Couldn’t generate a title. You can enter one yourself."
+  },
   "tabs": {
     "all": "All",
     "created": "Created",

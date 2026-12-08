@@ -55,6 +55,7 @@ export function usePresenceRealtime() {
         // reserved-for-P1 peek sheet. progress / message intentionally absent.
         ws.on("task:queued", invalidateSnapshot),
         ws.on("task:dispatch", invalidateSnapshot),
+        ws.on("task:running", invalidateSnapshot),
         ws.on("task:completed", invalidateSnapshot),
         ws.on("task:failed", invalidateSnapshot),
         ws.on("task:cancelled", invalidateSnapshot),

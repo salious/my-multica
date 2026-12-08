@@ -12,7 +12,7 @@ import type {
 } from "../types";
 import { projectLastActivityAt } from "../projects/activity";
 import { assigneeTypesForActorKind } from "./surface/scope";
-import { effectiveNegatedFilters } from "./stores/view-store";
+import { effectiveNegatedFilters } from "./filter-selection";
 import { issueDateFilterRange } from "./stores/date-filter";
 import { FILTER_DIMENSION_TABLE_FIELD, advancedFilterToTableQuery, advancedFilterUsesField } from "./stores/filter-tree";
 import type { SidebarIssueAssignee, SidebarIssueSettings, SidebarProjectSettings } from "./stores/sidebar-tree-store";
