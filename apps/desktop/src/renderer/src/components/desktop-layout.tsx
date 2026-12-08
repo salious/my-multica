@@ -56,9 +56,16 @@ function RailTopSpacer() {
 }
 
 function useNativeNavigationGestures() {
-  const { goBack, goForward } = useTabHistory();
+  const { goBack, goForward, canGoBack } = useTabHistory();
 
   useEffect(() => {
+    if (!window.desktopAPI) {
+      const back = (event: Event) => {
+        if (canGoBack) { event.preventDefault(); goBack(); }
+      };
+      window.addEventListener("tablet-back", back);
+      return () => window.removeEventListener("tablet-back", back);
+    }
     return window.desktopAPI.onNavigationGesture((gesture) => {
       if (gesture === "back") {
         goBack();
@@ -66,7 +73,7 @@ function useNativeNavigationGestures() {
         goForward();
       }
     });
-  }, [goBack, goForward]);
+  }, [goBack, goForward, canGoBack]);
 }
 
 
@@ -288,7 +295,7 @@ export function DesktopShell() {
           window-level overlay (new-workspace flow) triggered by
           IndexRedirect, not a route. */}
       <WorkspaceSlugProvider slug={slug}>
-        <DesktopInboxBridge />
+        {window.desktopAPI && <DesktopInboxBridge />}
         <div className="flex h-screen">
           {/* The wrapper alone paints the frame: a second fill under it would
               double the frame's glass over a theme's backdrop.

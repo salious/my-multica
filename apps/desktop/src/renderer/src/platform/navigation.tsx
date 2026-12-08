@@ -21,6 +21,7 @@ import {
 import { parseIssueWindowPath } from "../../../shared/issue-window";
 
 function requireRuntimeAppUrl(scope: string): string {
+  if (!window.desktopAPI) return window.location.origin;
   const runtimeConfig = window.desktopAPI.runtimeConfig;
   if (!runtimeConfig.ok) {
     throw new Error(
@@ -208,6 +209,7 @@ export function DesktopNavigationProvider({
 
   const adapter: NavigationAdapter = useMemo(
     () => ({
+      desktopLayout: true,
       push: (path: string) => {
         if (path === "/login") {
           useAuthStore.getState().logout();
@@ -269,8 +271,8 @@ export function DesktopNavigationProvider({
         }
         store.openTab(path, title ?? "", { activate: opts?.activate });
       },
-      openWorkspaceInNewWindow,
-      openIssueInNewWindow: (path: string, title: string) => {
+      openWorkspaceInNewWindow: window.desktopAPI ? openWorkspaceInNewWindow : undefined,
+      openIssueInNewWindow: !window.desktopAPI ? undefined : (path: string, title: string) => {
         if (!parseIssueWindowPath(path)) return;
         void window.desktopAPI.openIssueWindow({ path, title });
       },

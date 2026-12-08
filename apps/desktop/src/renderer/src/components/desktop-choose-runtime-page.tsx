@@ -11,7 +11,7 @@ export function DesktopChooseRuntimePage() {
     <ChooseRuntimePage
       localDaemonId={context.localDaemonId}
       localMachineName={context.localMachineName}
-      hasLocalMachine
+      hasLocalMachine={Boolean(window.daemonAPI)}
       bootstrapping={context.bootstrapping}
     />
   );

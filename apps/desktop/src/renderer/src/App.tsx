@@ -132,14 +132,14 @@ function waitForAuthSettled(): Promise<void> {
   return new Promise((resolve) => {
     const unsub = useAuthStore.subscribe((next) => {
       if (next.status !== "authenticating") {
-        unsub();
+        unsub?.();
         resolve();
       }
     });
   });
 }
 
-function AppContent() {
+export function AppContent() {
   const user = useAuthStore((s) => s.user);
   const isLoading = useAuthStore((s) => s.isLoading);
   const authStatus = useAuthStore((s) => s.status);
@@ -161,7 +161,7 @@ function AppContent() {
   } | null>(null);
   const [switchingAccount, setSwitchingAccount] = useState(false);
 
-  const runtimeConfig = window.desktopAPI.runtimeConfig.ok
+  const runtimeConfig = window.desktopAPI?.runtimeConfig.ok
     ? window.desktopAPI.runtimeConfig.config
     : null;
 
@@ -178,7 +178,7 @@ function AppContent() {
   // which is acceptable; the expected pre-flight happens in the web app
   // (login + next=/invite/... dance) before the deep link is ever dispatched.
   useEffect(() => {
-    return window.desktopAPI.onInviteOpen((invitationId) => {
+    return window.desktopAPI?.onInviteOpen((invitationId) => {
       useWindowOverlayStore.getState().open({ type: "invitations", invitationId });
     });
   }, []);
@@ -218,7 +218,7 @@ function AppContent() {
   useEffect(() => {
     let disposed = false;
 
-    const unsub = window.desktopAPI.onAuthToken(async (token) => {
+    const unsub = window.desktopAPI?.onAuthToken(async (token) => {
       await waitForAuthSettled();
       if (disposed) return;
 
@@ -247,7 +247,7 @@ function AppContent() {
 
     return () => {
       disposed = true;
-      unsub();
+      unsub?.();
     };
   }, [applyDeepLinkToken]);
 
@@ -256,7 +256,7 @@ function AppContent() {
   // dropped quietly for them.
   useEffect(() => {
     let disposed = false;
-    const unsub = window.desktopAPI.onAuthCallbackRejected(async (reason) => {
+    const unsub = window.desktopAPI?.onAuthCallbackRejected(async (reason) => {
       await waitForAuthSettled();
       if (disposed || useAuthStore.getState().user) return;
       toast.error(t(($) => $.desktop.callback_rejected[reason]), {
@@ -265,7 +265,7 @@ function AppContent() {
     });
     return () => {
       disposed = true;
-      unsub();
+      unsub?.();
     };
   }, [t]);
 
@@ -432,7 +432,7 @@ function AppContent() {
       return;
     }
     if (sessionStartedEmptyRef.current && wsCount >= 1) {
-      void window.daemonAPI.restart();
+      void window.daemonAPI?.restart();
       sessionStartedEmptyRef.current = false;
     }
   }, [user, workspaceListReady, wsCount]);

@@ -26,7 +26,7 @@ export function DesktopRuntimesPage() {
       // while the daemon is stopped or hasn't registered yet. Lifecycle
       // controls live on the machine detail page so this collection stays
       // consistent with every other machine row.
-      hasLocalMachine
+      hasLocalMachine={Boolean(window.daemonAPI)}
       bootstrapping={context.bootstrapping}
     />
   );

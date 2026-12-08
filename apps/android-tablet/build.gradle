@@ -1,0 +1,56 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:8.12.0' }
+}
+apply plugin: 'com.android.application'
+
+def server = new URI(providers.gradleProperty('tabletServerUrl').get())
+if (server.scheme != 'https' || !server.host || server.userInfo || server.query || server.fragment || !(server.path in ['', '/'])) {
+    throw new GradleException('tabletServerUrl must be an HTTPS origin')
+}
+def publicCA = providers.gradleProperty('tabletCaFile')
+def generatedRes = layout.buildDirectory.dir('generated/tabletRes')
+def renderer = layout.buildDirectory.dir('renderer')
+
+tasks.register('buildTabletRenderer', Exec) {
+    workingDir '../desktop'
+    commandLine 'pnpm', 'exec', 'electron-vite', 'build', '--mode', 'android-tablet'
+}
+tasks.register('prepareTabletResources') {
+    inputs.property('host', server.host)
+    if (publicCA.isPresent()) inputs.file(file(publicCA.get()))
+    inputs.file('../mobile/assets/agent-home.png')
+    outputs.dir(generatedRes)
+    doLast {
+        def out = generatedRes.get().asFile
+        delete(out)
+        copy { from '../mobile/assets/agent-home.png'; into new File(out, 'drawable-nodpi'); rename { 'agent_home.png' } }
+        def config = '<network-security-config/>'
+        if (publicCA.isPresent()) {
+            copy { from file(publicCA.get()); into new File(out, 'raw'); rename { 'tablet_ca.pem' } }
+            config = """<network-security-config><domain-config><domain includeSubdomains="false">${server.host}</domain>
+                <trust-anchors><certificates src="system"/><certificates src="@raw/tablet_ca"/></trust-anchors>
+                </domain-config></network-security-config>"""
+        }
+        def xml = new File(out, 'xml/network_security.xml')
+        xml.parentFile.mkdirs()
+        xml.text = config
+    }
+}
+
+android {
+    namespace 'com.salious.agenthome'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.salious.agenthome'
+        minSdk 24
+        targetSdk 36
+        versionCode 3
+        versionName '0.1.2'
+        resValue 'string', 'tablet_origin', server.toString().replaceAll('/$', '')
+    }
+    buildTypes { debug { applicationIdSuffix '.tabletqa' } }
+    sourceSets.main.res.srcDir(generatedRes)
+    sourceSets.main.assets.srcDir(renderer)
+}
+tasks.named('preBuild') { dependsOn 'prepareTabletResources', 'buildTabletRenderer' }

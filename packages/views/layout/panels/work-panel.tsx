@@ -21,7 +21,6 @@ import { useIssueViewActions } from "../../issue-views/use-view-actions";
 import { useT } from "../../i18n";
 import { PanelBody, PanelHeader, isPathWithin } from "../panel-nav";
 import { INBOX_LIST, InboxSection, useInboxSectionRows } from "./inbox-section";
-import { isDesktopShell } from "../../platform/local-directory";
 import { WorkIssueList, WORK_LIST_PREFIX } from "./work-issue-list";
 import { PinnedSection, usePanelPins } from "./pinned-section";
 import { useKeptActiveItem } from "./sidebar-tree";
@@ -97,7 +96,7 @@ export function KeptRowsRelease() {
 export function WorkPanel() {
   const { t } = useT("layout");
   const p = useWorkspacePaths();
-  const { pathname, searchParams, openInNewTab } = useNavigation();
+  const { pathname, searchParams, openInNewTab, desktopLayout } = useNavigation();
   const wsId = useCurrentWorkspace()?.id;
   const userId = useAuthStore((s) => s.user?.id);
   const viewActions = useIssueViewActions();
@@ -237,7 +236,7 @@ export function WorkPanel() {
           through the React tree, and must not reach rememberClickedIssue. */}
       <IssueContextMenuProvider variant="sidebar">
         <PanelBody onClickCapture={rememberClickedIssue} onAuxClickCapture={rememberClickedIssue}>
-          {wsId && isDesktopShell() && (
+          {wsId && desktopLayout && (
             <WorkIssueList key={wsId} wsId={wsId} projects={projects}
               activeIssueId={litSource?.startsWith(WORK_LIST_PREFIX) ? currentIssueId : null} />
           )}

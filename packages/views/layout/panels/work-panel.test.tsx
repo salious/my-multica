@@ -196,6 +196,7 @@ function renderPanel(
     const [newTab, setNewTab] = useState<string | null>(null);
     const openTab = setPathname;
     const adapter: NavigationAdapter = {
+      desktopLayout: desktop,
       openInNewTab: desktop
         ? (path, _title, opts) => {
             setNewTab(path);
@@ -305,40 +306,35 @@ function inboxItem(issue: Issue): InboxItem {
 
 describe("Desktop Work issue list", () => {
   it("opens details and reflects running agents without replacing or moving the selected row", async () => {
-    vi.stubGlobal("desktopAPI", { pickDirectory: vi.fn() });
-    try {
-      const qc = renderPanel("/acme/issues");
-      const list = within(screen.getByRole("region", { name: "All issues" }));
-      const row = await list.findByRole("link", { name: ISSUE.title });
-      const other = list.getByRole("link", { name: OTHER.title });
-      fireEvent.keyDown(row, { key: "ArrowDown" });
-      expect(other).toHaveFocus();
-      fireEvent.click(row);
-      await waitFor(() => expect(row).toHaveAttribute("aria-current", "page"));
+    const qc = renderPanel("/acme/issues", [], [], [], [], false, true);
+    const list = within(screen.getByRole("region", { name: "All issues" }));
+    const row = await list.findByRole("link", { name: ISSUE.title });
+    const other = list.getByRole("link", { name: OTHER.title });
+    fireEvent.keyDown(row, { key: "ArrowDown" });
+    expect(other).toHaveFocus();
+    fireEvent.click(row);
+    await waitFor(() => expect(row).toHaveAttribute("aria-current", "page"));
 
-      const agents = ["Ada", "Bea", "Cam"].map((name) => ({ id: name, name }) as Agent);
-      act(() => qc.setQueryData(agentListOptions("ws-1").queryKey, agents));
-      const snapshot = agentTaskSnapshotOptions("ws-1").queryKey;
-      const task = (id: string, agent_id: string, status: AgentTask["status"]) =>
-        ({ id, agent_id, issue_id: ISSUE.id, status }) as AgentTask;
-      act(() => qc.setQueryData(snapshot, [task("1", "Ada", "queued")]));
-      expect(list.queryByRole("img")).toBeNull();
-      act(() => qc.setQueryData(snapshot, [
-        task("1", "Ada", "running"), task("2", "Ada", "running"),
-        task("3", "Bea", "running"), task("4", "Cam", "running"),
-      ]));
-      const stack = await list.findByRole("img", { name: "Ada, Bea, Cam" });
-      expect(stack).toHaveAttribute("tabindex", "0");
-      expect(within(stack).getByText("+1")).toBeVisible();
-      act(() => qc.setQueryData(snapshot, [
-        task("1", "Ada", "completed"), task("2", "Ada", "failed"), task("3", "Bea", "cancelled"),
-      ]));
-      await waitFor(() => expect(list.queryByRole("img")).toBeNull());
-      expect(list.getAllByRole("link")).toEqual([row, other]);
-      expect(row).toHaveAttribute("aria-current", "page");
-    } finally {
-      vi.unstubAllGlobals();
-    }
+    const agents = ["Ada", "Bea", "Cam"].map((name) => ({ id: name, name }) as Agent);
+    act(() => qc.setQueryData(agentListOptions("ws-1").queryKey, agents));
+    const snapshot = agentTaskSnapshotOptions("ws-1").queryKey;
+    const task = (id: string, agent_id: string, status: AgentTask["status"]) =>
+      ({ id, agent_id, issue_id: ISSUE.id, status }) as AgentTask;
+    act(() => qc.setQueryData(snapshot, [task("1", "Ada", "queued")]));
+    expect(list.queryByRole("img")).toBeNull();
+    act(() => qc.setQueryData(snapshot, [
+      task("1", "Ada", "running"), task("2", "Ada", "running"),
+      task("3", "Bea", "running"), task("4", "Cam", "running"),
+    ]));
+    const stack = await list.findByRole("img", { name: "Ada, Bea, Cam" });
+    expect(stack).toHaveAttribute("tabindex", "0");
+    expect(within(stack).getByText("+1")).toBeVisible();
+    act(() => qc.setQueryData(snapshot, [
+      task("1", "Ada", "completed"), task("2", "Ada", "failed"), task("3", "Bea", "cancelled"),
+    ]));
+    await waitFor(() => expect(list.queryByRole("img")).toBeNull());
+    expect(list.getAllByRole("link")).toEqual([row, other]);
+    expect(row).toHaveAttribute("aria-current", "page");
   });
 });
 
